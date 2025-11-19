@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Road to the Sale – Checklist</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    /* ============================
+       DARK MODE — AUTOPACT MIDNIGHT
+       ============================ */
+    :root {
+      --primary: #3fa9f5;
+      --primary-dark: #1b7fcc;
+
+      --body-bg: #0c0f14;
+      --card-bg: #151a22;
+      --card-border: #222a35;
+
+      --completed-bg: #0f4124;
+      --completed-border: #2ecc71;
+
+      --text-main: #e5e9f0;
+      --text-muted: #98a0ac;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        Helvetica, Arial, sans-serif;
+      background: var(--body-bg);
+      color: var(--text-main);
+    }
+
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 12px 32px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--primary-dark);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .sub-brand {
+      margin-top: 4px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      margin: 6px 0 4px;
+      color: #ffffff;
+    }
+
+    header p {
+      margin: 4px 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .section-title {
+      margin: 20px 4px 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      letter-spacing: 0.06em;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 700px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1000px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 12px 12px 10px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .card.completed {
+      background: var(--completed-bg);
+      border-color: var(--completed-border);
+      opacity: 0.92;
+    }
+
+    .card.completed .badge-completed {
+      display: inline-flex;
+    }
+
+    .card.completed .card-title {
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+    }
+
+    .card-header-row {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 4px;
+      color: #ffffff;
+    }
+
+    .badge-completed {
+      display: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #2ecc71;
+      background: rgba(46, 204, 113, 0.15);
+      border: 1px solid #2ecc71;
+      border-radius: 999px;
+      padding: 2px 8px;
+      margin-left: auto;
+    }
+
+    .card-points {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .card-footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--text-main);
+    }
+
+    .checkbox-label input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+    }
+
+    .step-tag {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #1f2732;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Reset Button */
+    .reset-bar {
+      margin-top: 26px;
+      text-align: center;
+    }
+
+    .reset-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 28px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: var(--primary-dark);
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .helper-text {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app-shell">
+    <header>
+      <div class="brand-pill">Autopact – Road to the Sale</div>
+      <div class="sub-brand">Parko’s Hub</div>
+      <h1>Sales Process Checklist</h1>
+      <p>Tick each step as you complete it. Every customer. Every time.</p>
+    </header>
+
+    <!-- ========================
+         ALL CHECKLIST SECTIONS
+         (unchanged structure)
+       ======================== -->
+
+    <!-- ===== Stage 1 ===== -->
+    <div class="section-title">Stage 1 – Set up & First Contact</div>
+    <div class="cards-grid">
+
+      <!-- Merchandising -->
+      <article class="card" data-step-id="merchandising">
+        <div class="card-header-row">
+          <div>
+            <h2 class="card-title">Merchandising</h2>
+            <ul class="card-points">
+              <li>Yourself</li>
+              <li>Dealership</li>
+              <li>Yard</li>
+              <li>Online showroom</li>
+            </ul>
+          </div>
+          <span class="badge-completed">Done</span>
+        </div>
+        <div class="card-footer-row">
+          <label class="checkbox-label">
+            <input type="checkbox" class="step-checkbox" id="chk-merchandising" />
+            Step completed
+          </label>
+          <span class="step-tag">Prep</span>
+        </div>
+      </article>
+
+      <!-- Locate Opportunities -->
+      <article class="card" data-step-id="locate-opportunities">
+        <div class="card-header-row">
+          <div>
+            <h2 class="card-title">Locate Opportunities</h2>
+            <ul class="card-points">
+              <li>Eyes on showroom</li>
+              <li>Referrals</li>
+              <li>Service</li>
+              <li>Database</li>
+            </ul>
+          </div>
+          <span class="badge-completed">Done</span>
+        </div>
+        <div class="card-footer-row">
+          <label class="checkbox-label">
+            <input type="checkbox" class="step-checkbox" id="chk-locate-opportunities" />
+            Step completed
+          </label>
+          <span class="step-tag">Prospecting</span>
+        </div>
+      </article>
+
+      <!-- Meet & Greet -->
+      <article class="card" data-step-id="meet-greet">
+        <div class="card-header-row">
+          <div>
+            <h2 class="card-title">Meet &amp; Greet</h2>
+            <ul class="card-points">
+              <li>Friendly & enthusiastic</li>
+              <li>Welcome everyone</li>
+              <li>Look professional</li>
+              <li>Script</li>
+            </ul>
+          </div>
+          <span class="badge-completed">Done</span>
+        </div>
+        <div class="card-footer-row">
+          <label class="checkbox-label">
+            <input type="checkbox" class="step-checkbox" id="chk-meet-greet" />
+            Step completed
+          </label>
+          <span class="step-tag">Impression</span>
+        </div>
+      </article>
+
+      <!-- Qualify -->
+      <article class="card" data-step-id="qualify">
+        <div class="card-header-row">
+          <div>
+            <h2 class="card-title">Qualify, Qualify, Qualify</h2>
+            <ul class="card-points">
+              <li>Open-ended questions</li>
+              <li>Who / What / When / Where / Why</li>
+              <li>Finance conditioning</li>
+              <li>Build rapport</li>
+            </ul>
+          </div>
+          <span class="badge-completed">Done</span>
+        </div>
+        <div class="card-footer-row">
+          <label class="checkbox-label">
+            <input type="checkbox" class="step-checkbox" id="chk-qualify" />
+            Step completed
+          </label>
+          <span class="step-tag">Discovery</span>
+        </div>
+      </article>
+
+      <!-- Walk Drive Appraisal -->
+      <article class="card" data-step-id="walk-drive-appraisal">
+        <div class="card-header-row">
+          <div>
+            <h2 class="card-title">Walk Drive Appraisal</h2>
+            <ul class="card-points">
+              <li>Silent devaluation</li>
+              <li>Aftercare conditioning</li>
+              <li>Drive vehicle</li>
+              <li>Trade route</li>
+            </ul>
+          </div>
+          <span class="badge-completed">Done</span>
+        </div>
+
+        <div class="card-footer-row">
+          <label class="checkbox-label">
+            <input type="checkbox" class="step-checkbox" id="chk-walk-drive-appraisal" />
+            Step completed
+          </label>
+          <span class="step-tag">Appraisal</span>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- ===== Stage 2 ===== -->
+    <div class="section-title">Stage 2 – In-Store Experience</div>
+    <div class="cards-grid">
+
+      <!-- Dealership Walk -->
+      <article class="card" data-step-id="dealership-walk">
+        <div class="card-header-row">
+          <div>
+            <h2 class="card-title">Dealership Walk</h2>
+            <ul class="card-points">
+              <li>Service / Parts</li>
+              <li>Sales</li>
+              <li>Capped price</li>
+              <li>Autopact difference</li>
+            </ul>
+          </div>
+          <span class="badge-completed">Done</span>
+        </div>
+        <div class="card-footer-row">
+          <label class="checkbox-label">
+            <input type="checkbox" class="step-checkbox" id="chk-dealership-walk" />
+            Step completed
+          </label>
+          <span class="step-tag">Value</span>
+        </div>
+      </article>
+
+      <!-- Sales Manager Intro -->
+      <article class="card" data-step-id="intro-sales-manager">
+        <div class="card-header-row">
+          <div>
+            <h2 class="card-title">Intro to Sales Manager</h2>
+            <ul class="card-points">
+              <li>Double open</li>
+            </ul>
+          </div>
+          <span class="badge-completed">Done</span>
+        </div>
+        <div class="card-footer-row">
+          <label class="checkbox-label">
+            <input type="checkbox" class="step-checkbox" id="chk-intro-sales-manager" />
+            Step completed
+          </label>
+          <span class="step-tag">Third-party</span>
+        </div>
+      </article>
+
+      <!-- Select Vehicle -->
+      <article class="card" data-step-id="select-vehicle">
+        <div class="card-header-row">
+          <div>
+            <h2 class="card-title">Select Vehicle</h2>
+            <ul class="card-points">
+              <li>Sell from stock</li>
+              <li>Aftercare conditioning</li>
+              <li>Trial closing</li>
+            </ul>
+          </div>
+          <span class="badge-completed">Done</span>
+        </div>
+        <div class="card-footer-row">
+          <label class="checkbox-label">
+            <input type="checkbox" class="step-checkbox" id="chk-select-vehicle" />
+            Step completed
+          </label>
+          <span class="step-tag">Product</span>
+        </div>
+      </article>
+
+      <!-- Intro Finance -->
+      <article class="card" data-step-id="intro-finance">
+        <div class="card-header-row">
+          <div>
+            <h2 class="card-title">Intro to Finance</h2>
+            <ul class="card-points">
+              <li>Fact finding</li>
+              <li>Book out test drive</li>
+            </ul>
+          </div>
+          <span class="badge-completed">Done</span>
+        </div>
+        <div class="card-footer-row">
+          <label class="checkbox-label">
+            <input type="checkbox" class="step-checkbox" id="chk-intro-finance" />
+            Step completed
+          </label>
+          <span class="step-tag">Finance</span>
+        </div>
+      </article>
+
+      <!-- Test Drive -->
+      <article class="card" data-step-id="test-drive">
+        <div class="card-header-row">
+          <div>
+            <h2 class="card-title">Test Drive</h2>
+            <ul class="card-points">
+              <li>6-position sell</li>
+              <li>No shortcuts</li>
+              <li>You drive first</li>
+              <li>All accompanied</li>
+            </ul>
+          </div>
+          <span class="badge-completed">Done</span>
+        </div>
+        <div class="card-footer-row">
+          <label class="checkbox-label">
+            <input type="checkbox" class="step-checkbox" id="chk-test-drive" />
+            Step completed
+          </label>
+          <span class="step-tag">Experience</span>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- ===== Stage 3 ===== -->
+    <div class="section-title">Stage 3 – Closing & Delivery</div>
+    <div class="cards-grid">
+
+      <!-- Trial Close -->
+      <article class="card" data-step-id="trial-close">
+        <div class="card-header-row">
+          <div>
+            <h2 class="card-title">Trial Close</h2>
+            <ul class="card-points">
+              <li>“If everything is right…”</li>
+            </ul>
+          </div>
+          <span class="badge-completed">Done</span>
+        </div>
+        <div class="card-footer-row">
+          <label class="checkbox-label">
+            <input type="checkbox" class="step-checkbox" id="chk-trial-close" />
+            Step completed
+          </label>
+          <span class="step-tag">Close prep</span>
+        </div>
+      </article>
+
+      <!-- Negotiation -->
+      <article class="card" data-step-id="negotiation-close">
+        <div class="card-header-row">
+          <div>
+            <h2 class="card-title">Negotiation & Close</h2>
+            <ul class="card-points">
+              <li>Double close</li>
+              <li>Build value</li>
+              <li>Earning the right</li>
+              <li>Payments close</li>
+            </ul>
+          </div>
+          <span class="badge-completed">Done</span>
+        </div>
+        <div class="card-footer-row">
+          <label class="checkbox-label">
+            <input type="checkbox" class="step-checkbox" id="chk-negotiation-close" />
+            Step completed
+          </label>
+          <span class="step-tag">Commitment</span>
+        </div>
+      </article>
+
+      <!-- Aftercare Intro -->
+      <article class="card" data-step-id="aftercare-intro">
+        <div class="card-header-row">
+          <div>
+            <h2 class="card-title">Intro to Aftercare</h2>
+            <ul class="card-points">
+              <li>Sell accessories / products</li>
+            </ul>
+          </div>
+          <span class="badge-completed">Done</span>
+        </div>
+        <div class="card-footer-row">
+          <label class="checkbox-label">
+            <input type="checkbox" class="step-checkbox" id="chk-aftercare-intro" />
+            Step completed
+          </label>
+          <span class="step-tag">Aftercare</span>
+        </div>
+      </article>
+
+      <!-- BM -->
+      <article class="card" data-step-id="business-manager">
+        <div class="card-header-row">
+          <div>
+            <h2 class="card-title">Business Manager</h2>
+            <ul class="card-points">
+              <li>Take application</li>
+              <li>Take deposit</li>
+            </ul>
+          </div>
+          <span class="badge-completed">Done</span>
+        </div>
+        <div class="card-footer-row">
+          <label class="checkbox-label">
+            <input type="checkbox" class="step-checkbox" id="chk-business-manager" />
+            Step completed
+          </label>
+          <span class="step-tag">Conversion</span>
+        </div>
+      </article>
+
+      <!-- Delivery -->
+      <article class="card" data-step-id="delivery-experience">
+        <div class="card-header-row">
+          <div>
+            <h2 class="card-title">Delivery Experience</h2>
+            <ul class="card-points">
+              <li>WOW moments</li>
+              <li>Memorable delivery</li>
+            </ul>
+          </div>
+          <span class="badge-completed">Done</span>
+        </div>
+        <div class="card-footer-row">
+          <label class="checkbox-label">
+            <input type="checkbox" class="step-checkbox" id="chk-delivery-experience" />
+            Step completed
+          </label>
+          <span class="step-tag">WOW</span>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- ===== Stage 4 ===== -->
+    <div class="section-title">Stage 4 – Handover & Follow Up</div>
+    <div class="cards-grid">
+
+      <!-- Intro to Service -->
+      <article class="card" data-step-id="intro-service">
+        <div class="card-header-row">
+          <div>
+            <h2 class="card-title">Intro to Service</h2>
+            <ul class="card-points">
+              <li>Book first service at delivery</li>
+            </ul>
+          </div>
+          <span class="badge-completed">Done</span>
+        </div>
+        <div class="card-footer-row">
+          <label class="checkbox-label">
+            <input type="checkbox" class="step-checkbox" id="chk-intro-service" />
+            Step completed
+          </label>
+          <span class="step-tag">Retention</span>
+        </div>
+      </article>
+
+      <!-- 24h Follow Up -->
+      <article class="card" data-step-id="follow-up-24">
+        <div class="card-header-row">
+          <div>
+            <h2 class="card-title">24-Hour Follow Up</h2>
+            <ul class="card-points">
+              <li>Referral opportunity</li>
+            </ul>
+          </div>
+          <span class="badge-completed">Done</span>
+        </div>
+        <div class="card-footer-row">
+          <label class="checkbox-label">
+            <input type="checkbox" class="step-checkbox" id="chk-follow-up-24" />
+            Step completed
+          </label>
+          <span class="step-tag">Delight</span>
+        </div>
+      </article>
+
+      <!-- Sign up to Delivery -->
+      <article class="card" data-step-id="sign-up-delivery">
+        <div class="card-header-row">
+          <div>
+            <h2 class="card-title">Sign Up to Delivery</h2>
+            <ul class="card-points">
+              <li>Clear communication</li>
+            </ul>
+          </div>
+          <span class="badge-completed">Done</span>
+        </div>
+        <div class="card-footer-row">
+          <label class="checkbox-label">
+            <input type="checkbox" class="step-checkbox" id="chk-sign-up-delivery" />
+            Step completed
+          </label>
+          <span class="step-tag">Communication</span>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Reset -->
+    <div class="reset-bar">
+      <button class="reset-btn" id="resetAll">Reset All Steps</button>
+      <div class="helper-text">
+        Progress is stored on this device only.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_PREFIX = "rtts-step-";
+      const checkboxes = document.querySelectorAll(".step-checkbox");
+
+      function updateCardState(card, checked) {
+        if (checked) card.classList.add("completed");
+        else card.classList.remove("completed");
+      }
+
+      // Load saved states
+      checkboxes.forEach(cb => {
+        const stepId = cb.id;
+        const saved = localStorage.getItem(STORAGE_PREFIX + stepId);
+        if (saved === "1") cb.checked = true;
+        updateCardState(cb.closest(".card"), cb.checked);
+
+        cb.addEventListener("change", () => {
+          updateCardState(cb.closest(".card"), cb.checked);
+          localStorage.setItem(STORAGE_PREFIX + stepId, cb.checked ? "1" : "0");
+        });
+      });
+
+      // Reset all
+      document.getElementById("resetAll").addEventListener("click", () => {
+        if (!confirm("Clear all completed steps?")) return;
+
+        checkboxes.forEach(cb => {
+          cb.checked = false;
+          updateCardState(cb.closest(".card"), false);
+          localStorage.removeItem(STORAGE_PREFIX + cb.id);
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
